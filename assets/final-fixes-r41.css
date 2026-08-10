@@ -1,0 +1,56 @@
+/* Compact final pass: complete headlines and quieter source marks. */
+.market-card .card-title,
+.primary-window-grid .market-card .card-title,
+.window-market-grid .market-card .card-title {
+  font-size: 14.5px;
+}
+
+.market-card .card-metrics {
+  min-height: 37px;
+}
+
+.market-card .card-metrics .card-source-button {
+  width: 37px;
+  height: 37px;
+  flex-basis: 37px;
+}
+
+.market-card .card-metrics .card-source-button img {
+  width: 25px;
+  height: 25px;
+}
+
+.market-card .card-metrics .card-source-button.source-kalshi img {
+  width: 28px;
+  height: 28px;
+}
+
+.lead-poly {
+  width: 32px;
+  height: 32px;
+}
+
+.lead-poly img {
+  width: 23px;
+  height: 23px;
+}
+
+.source-kalshi .lead-poly img {
+  width: 32px;
+  height: 32px;
+}
+
+.about-r28 .about-venue-mark {
+  width: 38px;
+  height: 38px;
+}
+
+.about-r28 .about-venue-mark img {
+  width: 26px;
+  height: 26px;
+}
+
+.about-r28 .about-venue-mark.source-kalshi img {
+  width: 30px;
+  height: 30px;
+}

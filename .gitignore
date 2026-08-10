@@ -1,0 +1,52 @@
+# Secrets and machine-local configuration.
+*.env
+*.env.*
+!.env.example
+*.local.json
+*.pem
+*.key
+*.crt
+*.p12
+
+# Runtime databases, journals, locks, and generated state.
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.lock
+data/
+runtime/
+stories/
+out/
+
+# Backups, exports, and temporary files.
+backups/
+tmp/
+uploads/
+screenshots/
+logs/
+*.tar
+*.tar.gz
+*.tgz
+*.candidate
+*.sha256
+
+# Python and editor artifacts.
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.bak*
+*.backup*
+*.codex_backup*
+*.orig
+*.save
+*.pre_*
+.codex*/
+.patch_backups/
+
+# Generated audit/data artifacts that are not application source.
+docs/CANDIDATE_MANIFEST*.csv
+docs/*_WORKING_LOG*.md

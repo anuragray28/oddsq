@@ -1,0 +1,23 @@
+{
+  "section": "article_update",
+  "version": "oddsq-v5-article-update-20260716.1",
+  "purpose": "Update a published event story only when new evidence materially changes it.",
+  "reader": "A returning reader who needs the changed event state without duplicate articles.",
+  "eligible_candidates": ["material probability change", "new verified context", "changed primary angle", "important sibling update"],
+  "exclusion_rules": ["immaterial movement", "duplicate wording", "stale evidence", "unsupported update"],
+  "input_schema": "Published story, fresh event packet, numerical differences, lifecycle state, and update reason.",
+  "output_schema": "decision, headline, summary, body, numericalChanges, updateReason",
+  "headline_word_limit": {"minimum": 7, "maximum": 14},
+  "summary_limit": "Two compact lines; preserve verified context.",
+  "tone": "Continuous, factual, concise.",
+  "freshness": "Based only on a fresh completed evidence cycle.",
+  "lifespan": "Same canonical event article until superseded or archived.",
+  "validation": ["materiality", "event identity", "numeric diff", "lifecycle transition", "duplicate prevention"],
+  "minimum_model": "gpt-5.4-class-or-stronger",
+  "quality_threshold": 8.5,
+  "instructions": [
+    "Preserve the canonical event identity and verified context.",
+    "Revise the headline only when the primary angle changed.",
+    "Return NO_PUBLIC_UPDATE when new evidence is not materially different."
+  ]
+}

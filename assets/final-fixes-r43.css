@@ -1,0 +1,6 @@
+/* Every move card reserves the same four-line title lane before its metrics. */
+.market-card .card-title,
+.primary-window-grid .market-card .card-title,
+.window-market-grid .market-card .card-title {
+  min-height: 75px;
+}

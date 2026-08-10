@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "editorial_goal": "PMN should feel like a serious probability newsroom: fewer duplicates, fresher source markets, human-readable headlines, and no low-quality viral/weird filler in main sections.",
+  "topic_limits": {
+    "homepage_lead_pool_max_per_topic": 1,
+    "breaking_max_per_topic": 1,
+    "trending_max_per_topic": 1,
+    "browse_default_max_per_topic": 4
+  },
+  "source_freshness": {
+    "fresh_hours": 24,
+    "soft_demote_after_hours": 72,
+    "hard_demote_after_hours": 336,
+    "never_lead_if_stale": true
+  },
+  "exclude_patterns": [
+    "kiss",
+    "will elon musk",
+    "elon tweet",
+    "trump.*(kiss|praise|elon)",
+    "praise.*elon",
+    "hantavirus",
+    "pandemic",
+    "up or down",
+    "winner",
+    "above \\$[0-9,]+ on",
+    "\\bvs\\.?\\b",
+    "game [0-9]",
+    "o/u",
+    "set [0-9]",
+    "lol",
+    "fc win",
+    "quadra",
+    "total [0-9]",
+    "spread",
+    "moneyline"
+  ],
+  "quality_weights": {
+    "absolute_move": 8,
+    "volume_24h": 18,
+    "liquidity": 8,
+    "source_freshness": 30,
+    "topic_repetition_penalty": 25,
+    "serious_news_bonus": 35,
+    "near_settled_penalty": 60
+  },
+  "preferred_topics": [
+    "geopolitics",
+    "macro",
+    "crypto",
+    "policy",
+    "technology",
+    "major elections",
+    "commodities"
+  ],
+  "headline_rules": [
+    "Never prefix headlines with Probability check.",
+    "Use active, human news language.",
+    "Avoid malformed market grammar such as 'ceasefire continue'.",
+    "Mention the probability and the direction only when it is editorially useful.",
+    "Market-implied probability is not certainty; caveat belongs in the story/card support text, not every headline."
+  ]
+}

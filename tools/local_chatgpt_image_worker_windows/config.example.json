@@ -1,0 +1,15 @@
+{
+  "host": "127.0.0.1",
+  "port": 8765,
+  "shared_secret": "CHANGE_ME_LONG_RANDOM_SECRET",
+  "hermes_bot_token": "PASTE_HERMES_TELEGRAM_BOT_TOKEN_HERE",
+  "hermes_chat_id": "1759359616",
+  "downloads_dir": "C:\\Users\\YOUR_WINDOWS_USERNAME\\Downloads",
+  "browser_user_data_dir": "chatgpt_profile",
+  "chatgpt_url": "https://chatgpt.com/",
+  "open_browser": true,
+  "auto_submit_prompt": true,
+  "download_wait_seconds": 900,
+  "poll_seconds": 2,
+  "send_as_document": false
+}

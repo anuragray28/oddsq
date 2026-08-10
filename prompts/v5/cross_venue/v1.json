@@ -1,0 +1,23 @@
+{
+  "section": "cross_venue",
+  "version": "oddsq-v5-cross-venue-20260716.1",
+  "purpose": "Explain agreement or disagreement between compatible Polymarket and Kalshi markets.",
+  "reader": "A reader comparing venue consensus, definitions, and timing.",
+  "eligible_candidates": ["exact equivalent", "verified related proposition", "compatible deadlines", "clear venue identity"],
+  "exclusion_rules": ["unmapped markets", "incompatible propositions", "silent averaging", "unverified arbitrage claim"],
+  "input_schema": "Canonical event, proposition relationship, both venue values, rules, deadlines, liquidity, and links.",
+  "output_schema": "headline, summary, relationshipClass, venueValues, explanation",
+  "headline_word_limit": {"minimum": 7, "maximum": 14},
+  "summary_limit": "Two compact lines plus article context when warranted.",
+  "tone": "Precise, comparative, methodologically cautious.",
+  "freshness": "Both venue observations must be current and timestamp-compatible.",
+  "lifespan": "Until convergence, divergence, rule change, or resolution.",
+  "validation": ["canonical mapping", "relationship class", "deadline compatibility", "venue clarity", "numeric fidelity"],
+  "minimum_model": "gpt-5.4-class-or-stronger",
+  "quality_threshold": 8.5,
+  "instructions": [
+    "Classify exact equivalence, related proposition, different deadline, or context before comparing.",
+    "Never average incompatible probabilities.",
+    "Never call a gap arbitrage unless fees, liquidity, timing, rules, and execution are verified."
+  ]
+}

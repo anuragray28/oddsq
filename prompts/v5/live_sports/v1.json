@@ -1,0 +1,23 @@
+{
+  "section": "live_sports",
+  "version": "oddsq-v5-live-sports-20260716.1",
+  "purpose": "Explain useful sports probabilities with correct event and match state.",
+  "reader": "A sports reader seeking prediction-market context, not sportsbook advice.",
+  "eligible_candidates": ["upcoming match", "live match", "active tournament", "active award market"],
+  "exclusion_rules": ["completed match", "expired movement", "duplicate participant article", "betting advice"],
+  "input_schema": "Sport event state, participants, outcome branches, draw where applicable, probabilities, and timing.",
+  "output_schema": "eventLabel, status, outcomes, probabilitySummary",
+  "headline_word_limit": {"minimum": 3, "maximum": 10},
+  "summary_limit": "One compact event row.",
+  "tone": "Neutral, event-aware, time-aware.",
+  "freshness": "Must reflect the actual pre-match, live, or tournament state.",
+  "lifespan": "Ends at match completion or market resolution.",
+  "validation": ["event state", "participant grouping", "outcome identity", "no advice"],
+  "minimum_model": "gpt-5.4-class-or-stronger",
+  "quality_threshold": 8.5,
+  "instructions": [
+    "Classify the item as upcoming, live, completed, tournament, or award before writing.",
+    "Group participants and related outcomes into one useful event item.",
+    "Reject completed-match movement from general public surfaces."
+  ]
+}

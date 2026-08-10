@@ -1,0 +1,11 @@
+[Unit]
+Description=Dispatch one due OddsQ Telegram post every five minutes
+
+[Timer]
+OnActiveSec=5min
+OnUnitInactiveSec=5min
+AccuracySec=15s
+Unit=oddsq-telegram-dispatch.service
+
+[Install]
+WantedBy=timers.target

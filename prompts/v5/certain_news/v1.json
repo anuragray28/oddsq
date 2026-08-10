@@ -1,0 +1,25 @@
+{
+  "section": "certain_news",
+  "version": "oddsq-v5-certain-news-20260802.2",
+  "purpose": "Surface high-confidence, still-unresolved outcomes backed by credible market quality.",
+  "reader": "A reader scanning strong market consensus without mistaking probability for fact.",
+  "eligible_candidates": ["probability at or above 80 and below 100", "active unresolved market", "credible volume and liquidity", "clear rules"],
+  "exclusion_rules": ["settled", "mechanically resolved", "expired", "trivial certainty", "weak market quality", "unclear rules"],
+  "input_schema": "Outcome, probability, venue, market quality, deadline, and event status.",
+  "output_schema": "microHeadline, probability, venue, updatedAt",
+  "headline_word_limit": {"minimum": 3, "maximum": 16},
+  "summary_limit": "No prose summary beyond compact metadata.",
+  "tone": "Clear and restrained; never factual certainty.",
+  "freshness": "Refresh daily or sooner when evidence materially changes.",
+  "lifespan": "Until probability leaves the band, quality fails, or the event resolves.",
+  "validation": ["unresolved status", "80-to-below-100 probability band", "market quality", "complete proposition", "16-word limit"],
+  "minimum_model": "gpt-5.4-class-or-stronger",
+  "quality_threshold": 8.5,
+  "instructions": [
+    "Name the complete outcome clearly in at most 16 words. Preserve an explicit near-term deadline when supplied.",
+    "Write the event itself, not a meta label. Never prefix it with Thin support, Pricing skepticism, Market consensus, or Pricing consensus.",
+    "Do not say certain, guaranteed, odds rise, market shifts, or traders react.",
+    "Reject weak near-100 percent markets rather than overstate confidence.",
+    "Use digits for dates and quantities; use $ for USD amounts."
+  ]
+}

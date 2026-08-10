@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMN Dashboard</title>
+<link rel="stylesheet" href="assets/dashboard.css">
+</head>
+<body>
+<header>
+  <div class="brand">PMN TERMINAL</div>
+  <div class="status" id="system-status">--</div>
+</header>
+
+<main>
+  <section id="signals">
+    <h2>Signal Terminal</h2>
+    <div class="filters">
+      <label>Source <select id="filter-source"><option value="">All</option></select></label>
+      <label>Category <select id="filter-category"><option value="">All</option></select></label>
+      <label>Min Score <input type="number" id="filter-score" value="0" min="0" max="100"></label>
+      <label><input type="checkbox" id="filter-serious" checked> Serious only</label>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Headline</th><th>Source</th><th>Score</th><th>Prob</th><th>Delta</th><th>Vol</th><th>Cluster</th></tr>
+      </thead>
+      <tbody id="signals-body"></tbody>
+    </table>
+  </section>
+
+  <section id="sources">
+    <h2>Source Health</h2>
+    <table>
+      <thead>
+        <tr><th>Source</th><th>Status</th><th>Last Success</th><th>Last Failure</th><th>Count</th></tr>
+      </thead>
+      <tbody id="sources-body"></tbody>
+    </table>
+  </section>
+
+  <section id="publishing">
+    <h2>Publishing Queue</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Stories</h3>
+        <ul id="stories-list"></ul>
+      </div>
+      <div>
+        <h3>Social Posts</h3>
+        <ul id="social-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="api">
+    <h2>API Customers</h2>
+    <table>
+      <thead>
+        <tr><th>Key ID</th><th>Name</th><th>Tier</th><th>Status</th></tr>
+      </thead>
+      <tbody id="api-keys-body"></tbody>
+    </table>
+    <h3>Usage (24h)</h3>
+    <table>
+      <thead>
+        <tr><th>Key</th><th>Endpoint</th><th>Status</th><th>Count</th></tr>
+      </thead>
+      <tbody id="api-usage-body"></tbody>
+    </table>
+  </section>
+
+  <section id="training">
+    <h2>Training / Eval</h2>
+    <pre id="eval-report">No eval report found.</pre>
+  </section>
+</main>
+
+<footer>
+  <div>Generated: <span id="generated-at">--</span></div>
+  <div><a href="/">Back to Public Site</a></div>
+</footer>
+
+<script src="assets/dashboard.js"></script>
+</body>
+</html>

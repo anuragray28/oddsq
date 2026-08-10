@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OddsQ - Prediction Market Intel</title>
+  <meta name="description" content="OddsQ turns live prediction-market moves into compact market intelligence." />
+  <meta property="og:title" content="OddsQ - Prediction Market Intel" />
+  <meta property="og:description" content="Live prediction-market signals filtered into actionable intelligence." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://oddsq.com/assets/logos/oddsq-logo-r14.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OddsQ - Prediction Market Intel" />
+  <meta name="twitter:description" content="Live prediction-market signals filtered into actionable intelligence." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/logos/oddsq-logo-r14.png" />
+  <link rel="apple-touch-icon" href="assets/logos/oddsq-logo-r14.png" />
+  <link rel="stylesheet" href="assets/styles.css?v=20260804-tiled-surfaces-r2" />
+  <link rel="stylesheet" href="assets/theme-pass.css?v=20260804-black-canvas-r11" />
+  <link rel="stylesheet" href="assets/surface-pass.css?v=20260804-hero-refinement-r4" />
+  <link rel="stylesheet" href="assets/hero-finish.css?v=20260804-hero-geometry-r11" />
+  <link rel="stylesheet" href="assets/palette-depth-r12.css?v=20260804-palette-depth-r12" />
+  <link rel="stylesheet" href="assets/companion-signal-rail-r13.css?v=20260804-companion-rail-r13" />
+  <link rel="stylesheet" href="assets/hero-finish-r14.css?v=20260804-visual-hardening-r14" />
+  <link rel="stylesheet" href="assets/bugfix-r15.css?v=20260804-geometry-r15" />
+  <link rel="stylesheet" href="assets/card-source-lane-r16.css?v=20260804-source-lane-r16" />
+  <link rel="stylesheet" href="assets/companion-tones-r17.css?v=20260804-companion-tones-r17" />
+  <link rel="stylesheet" href="assets/companion-header-rails-r18.css?v=20260804-companion-header-rails-r18" />
+  <link rel="stylesheet" href="assets/companion-soft-cells-r19.css?v=20260804-companion-soft-cells-r20" />
+  <link rel="stylesheet" href="assets/companion-header-surface-r21.css?v=20260804-companion-header-surface-r21" />
+  <link rel="stylesheet" href="assets/companion-joined-lanes-r22.css?v=20260804-companion-joined-lanes-r22" />
+  <link rel="stylesheet" href="assets/companion-joined-rows-r23.css?v=20260804-companion-joined-rows-r23" />
+  <link rel="stylesheet" href="assets/companion-top-story-tone-r24.css?v=20260804-companion-top-story-tone-r24" />
+  <link rel="stylesheet" href="assets/hero-neutral-borders-r25.css?v=20260804-hero-neutral-borders-r25" />
+  <link rel="stylesheet" href="assets/continuation-grid-r26.css?v=20260804-continuation-grid-r26" />
+  <link rel="stylesheet" href="assets/mobile-polish-r27.css?v=20260804-mobile-polish-r27" />
+  <link rel="stylesheet" href="assets/continuation-source-r32.css?v=20260804-continuation-source-r32" />
+  <link rel="stylesheet" href="assets/continuation-views-r33.css?v=20260804-continuation-views-r33" />
+  <link rel="stylesheet" href="assets/final-fixes-r34.css?v=20260806-final-fixes-r34" />
+  <link rel="stylesheet" href="assets/final-fixes-r35.css?v=20260807-final-fixes-r35" />
+  <link rel="stylesheet" href="assets/final-fixes-r36.css?v=20260808-certainty-and-source-r36" />
+  <link rel="stylesheet" href="assets/final-fixes-r37.css?v=20260808-card-hierarchy-r37" />
+  <link rel="stylesheet" href="assets/final-fixes-r38.css?v=20260808-uniform-move-copy-r38" />
+  <link rel="stylesheet" href="assets/final-fixes-r39.css?v=20260808-move-copy-fit-r39" />
+  <link rel="stylesheet" href="assets/final-fixes-r40.css?v=20260808-move-copy-fit-r40" />
+  <link rel="stylesheet" href="assets/final-fixes-r41.css?v=20260808-compact-moves-r41" />
+  <link rel="stylesheet" href="assets/final-fixes-r42.css?v=20260808-four-line-cards-r42" />
+  <link rel="stylesheet" href="assets/final-fixes-r43.css?v=20260808-aligned-four-line-lane-r43" />
+  <link rel="stylesheet" href="assets/reduced-safe-r44.css?v=20260809-reduced-safe-r44" />
+  <link rel="stylesheet" href="assets/ui-polish-r45.css?v=20260809-ui-polish-r45" />
+  <link rel="stylesheet" href="assets/certain-smooth-r46.css?v=20260809-certain-smooth-r46" />
+  <link rel="stylesheet" href="assets/premium-depth-r47.css?v=20260809-premium-depth-r47" />
+</head>
+<body>
+  <h1 class="sr-only">OddsQ - Live Prediction Market Intel Dashboard</h1>
+
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="OddsQ home">
+      <img class="brand-logo" src="assets/logos/oddsq-logo-r14.png" alt="" />
+      <span class="brand-word">OddsQ</span>
+      <span class="brand-descriptor">Prediction market <b>intel</b></span>
+    </a>
+
+    <div class="search-shell">
+      <span aria-hidden="true">⌕</span>
+      <input id="marketSearch" type="search" placeholder="Search active markets..." autocomplete="off" />
+      <div id="searchResults" class="search-results" hidden></div>
+    </div>
+
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a class="active" href="/">Home</a>
+      <a href="/1h">Market Moves</a>
+      <a href="/about">About</a>
+    </nav>
+
+    <div class="socials" aria-label="Social links">
+      <a href="https://x.com/oddsqcom" target="_blank" rel="noopener" title="OddsQ on X" aria-label="X">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.9 3h3.1l-6.8 7.8L21.2 21h-6.1l-4.8-6.2L4.8 21H1.7l7.3-8.3L1.3 3h6.2l4.4 5.7L16.9 3Zm-1.1 16h1.7L6.7 4.9H4.9L15.8 19Z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/company/oddsq/" target="_blank" rel="noopener" title="OddsQ on LinkedIn" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.3 8.8h3.4V20H5.3V8.8Zm1.7-5.4c1.1 0 1.9.8 1.9 1.8S8.1 7 7 7 5.1 6.2 5.1 5.2 5.9 3.4 7 3.4ZM10.9 8.8h3.2v1.5h.1c.5-.9 1.6-1.8 3.2-1.8 3.4 0 4 2.2 4 5.1V20H18v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V20h-3.3V8.8Z"/></svg>
+      </a>
+      <a href="https://t.me/+HotitgVrk0BmMWU1" target="_blank" rel="noopener" title="Join OddsQ on Telegram" aria-label="OddsQ Telegram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.6 18.7 19.7c-.2 1.1-.8 1.4-1.7.9l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.5l-4.7-1.5c-1-.3-1-1 .2-1.5L20.4 3.4c.8-.3 1.6.2 1.5 1.2Z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <section class="market-ticker" aria-label="Certain news tape">
+    <div class="ticker-status"><b><span class="live-pulse" aria-hidden="true"></span> Certain News</b><span id="tickerMeta" hidden></span></div>
+    <div class="ticker-viewport">
+      <div id="tickerTrack" class="ticker-track" aria-live="polite">
+        <span class="skeleton-line wide"></span>
+        <span class="skeleton-line medium"></span>
+        <span class="skeleton-line wide"></span>
+      </div>
+    </div>
+  </section>
+  <div id="statusBanner" class="status-banner" role="status" hidden></div>
+
+  <main class="dashboard">
+    <section class="top-grid" aria-label="Top intelligence">
+      <article class="panel lead-panel" id="leadStory" aria-live="polite">
+        <div class="skeleton-stack">
+          <span class="skeleton-line short"></span>
+          <span class="skeleton-line title"></span>
+          <span class="skeleton-line wide"></span>
+          <span class="skeleton-line medium"></span>
+        </div>
+      </article>
+
+      <aside class="panel certain-panel" aria-label="Certain news">
+        <div class="panel-title">
+          <span><img class="panel-mark panel-mark-certain" src="assets/logos/certain-news-r14.png" alt="" /> Certain News</span>
+          <em class="panel-horizon">Certainty</em>
+        </div>
+        <div id="certainList" class="intel-list certain-list" aria-live="polite">
+          <div class="skeleton-list">
+            <span class="skeleton-line wide"></span>
+            <span class="skeleton-line wide"></span>
+          </div>
+        </div>
+      </aside>
+
+      <aside class="panel asset-panel" aria-label="Asset odds">
+        <div class="panel-title">
+          <span><img class="panel-mark panel-mark-asset" src="assets/logos/asset-odds-r14.png" alt="" /> Asset Price Odds</span>
+          <em id="assetOutlook" class="panel-horizon" aria-live="polite">Outlook</em>
+        </div>
+        <div class="asset-scroll">
+          <div id="assetList" class="asset-track" aria-live="polite">
+            <div class="skeleton-list">
+              <span class="skeleton-line wide"></span>
+              <span class="skeleton-line wide"></span>
+              <span class="skeleton-line wide"></span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="marketWindows" class="window-grid" aria-label="Market windows" aria-live="polite">
+      <section class="window-column skeleton-window"><span class="skeleton-line title"></span><span class="skeleton-line wide"></span><span class="skeleton-line wide"></span></section>
+      <section class="window-column skeleton-window"><span class="skeleton-line title"></span><span class="skeleton-line wide"></span><span class="skeleton-line wide"></span></section>
+      <section class="window-column skeleton-window"><span class="skeleton-line title"></span><span class="skeleton-line wide"></span><span class="skeleton-line wide"></span></section>
+      <section class="window-column skeleton-window"><span class="skeleton-line title"></span><span class="skeleton-line wide"></span><span class="skeleton-line wide"></span></section>
+      <section class="window-column skeleton-window"><span class="skeleton-line title"></span><span class="skeleton-line wide"></span><span class="skeleton-line wide"></span></section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-core">
+      <a class="footer-brand" href="/"><img src="assets/logos/oddsq-logo-r14.png" alt="" /><b>OddsQ</b><span>Prediction market intelligence</span></a>
+    </div>
+    <div class="footer-groups">
+      <div class="footer-group"><b>explore</b><a href="/">dashboard</a><a href="/1h">market moves</a><a href="/about">how OddsQ works</a></div>
+      <div class="footer-group"><b>sources</b><a href="https://polymarket.com/" target="_blank" rel="noopener">Polymarket</a><a href="https://kalshi.com/" target="_blank" rel="noopener">Kalshi</a></div>
+      <div class="footer-group"><b>connect</b><a href="https://x.com/oddsqcom" target="_blank" rel="noopener">X</a><a href="https://www.linkedin.com/company/oddsq/" target="_blank" rel="noopener">LinkedIn</a><a href="https://t.me/+HotitgVrk0BmMWU1" target="_blank" rel="noopener">Telegram</a></div>
+    </div>
+    <div class="footer-status"><span class="live-dot">●</span> live<span id="footerUpdatedAt"></span></div>
+  </footer>
+
+  <script src="assets/app.js?v=20260809-ui-polish-r45"></script>
+</body>
+</html>

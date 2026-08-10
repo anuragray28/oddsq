@@ -1,0 +1,14 @@
+[Unit]
+Description=PMN static web server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/ubuntu/pmn
+ExecStart=/bin/bash /home/ubuntu/pmn/ops/hermes/pmn_web.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

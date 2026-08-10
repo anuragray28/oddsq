@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560">
+  <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#2a1838"/><stop offset=".5" stop-color="#b42a35"/><stop offset="1" stop-color="#f2c36b"/></linearGradient></defs>
+  <rect width="900" height="560" fill="url(#g)"/>
+  <path d="M130 404h640v62H130z" fill="#171310" opacity=".82"/>
+  <circle cx="276" cy="196" r="72" fill="#fff" opacity=".18"/>
+  <circle cx="452" cy="174" r="88" fill="#fff" opacity=".20"/>
+  <circle cx="628" cy="196" r="72" fill="#fff" opacity=".18"/>
+  <path d="M402 404v-92h100v92z" fill="#f6efe5"/>
+  <path d="M438 312v-58h28v58" stroke="#111" stroke-width="13"/>
+  <text x="60" y="92" font-family="Georgia,serif" font-size="46" font-weight="800" fill="#fff">OddsQ</text>
+</svg>

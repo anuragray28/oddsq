@@ -1,0 +1,73 @@
+/*
+ * Each companion row is one joined lane rather than a black value capsule
+ * inside a larger grey card. The header lanes from r22 and the body lanes
+ * therefore share the same two-tone geometry.
+ */
+.certain-panel .intel-scroll-sequence > .intel-row {
+  grid-template-columns: minmax(0, 1fr) 90px;
+  gap: 0;
+  padding: 0;
+  background: #191f21;
+}
+
+.certain-panel .intel-copy {
+  display: flex;
+  min-width: 0;
+  align-self: stretch;
+  align-items: center;
+  padding: 0 14px;
+}
+
+.certain-panel .intel-value {
+  align-self: stretch;
+  margin: 0;
+  padding: 0 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 0;
+  background: #0b0e0f;
+}
+
+.asset-scroll .asset-row,
+.asset-scroll .asset-row:nth-child(odd) {
+  grid-template-columns: minmax(0, 1fr) calc(52.5% + 3px);
+  gap: 0;
+  padding: 0;
+  background: #191f21;
+}
+
+.asset-scroll .asset-identity {
+  display: flex;
+  min-width: 0;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+}
+
+.asset-scroll .asset-range-wrap {
+  align-self: stretch;
+  margin: 0;
+  padding: 0 9px;
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 0;
+  background: #0b0e0f;
+}
+
+@media (max-width: 760px) {
+  .certain-panel .intel-scroll-sequence > .intel-row {
+    grid-template-columns: minmax(0, 1fr) 80px;
+  }
+
+  .asset-scroll .asset-row,
+  .asset-scroll .asset-row:nth-child(odd) {
+    grid-template-columns: minmax(0, 1fr) calc(52.5% + 3px);
+  }
+
+  .certain-panel .intel-copy {
+    padding: 0 12px;
+  }
+
+  .asset-scroll .asset-identity {
+    padding: 0 10px;
+  }
+}

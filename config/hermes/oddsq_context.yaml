@@ -1,0 +1,62 @@
+version: "2026-08-02.1"
+product: "OddsQ"
+domain: "oddsq.com"
+mission: "Selective event-level intelligence from verified prediction-market repricing"
+authoritative_docs:
+  - "docs/HERMES_ODDSQ_CONTEXT.md"
+  - "docs/HERMES_ODDSQ_RUNBOOK.md"
+  - "PMN_NEWS_LIFECYCLE_POLICY.md"
+data_authority:
+  public_sources: ["polymarket_official", "kalshi_official"]
+  preserve_venue_units: true
+  merge_cross_venue_probabilities: false
+  heisenberg_active: false
+public_windows: ["1h", "6h", "24h", "7d", "30d"]
+editorial:
+  provider_family: "gemini"
+  independent_judge_required: true
+  reject_on_provider_failure: true
+  allow_deterministic_public_filler: false
+  prompt_registry: "prompts/v5"
+  headline_requires_complete_subject: true
+  headline_preserves_explicit_deadline: true
+  sentence_case: true
+  top_story_activity_weight: 0.70
+  top_story_freshness_weight: 0.30
+publication:
+  candidate_first: true
+  require_public_qa_score: 10.0
+  require_atomic_promotion: true
+  preserve_last_good_on_failure: true
+  canonical_health: "out/current/operator/current_health.json"
+special_surfaces:
+  certain_probability_min: 80.0
+  certain_probability_max_exclusive: 99.0
+  certain_panel_limit: 3
+  certain_ticker_limit: 15
+  new_event_limit: 3
+  asset_refresh_hours: 24
+telegram:
+  approved_edition_only: true
+  minimum_absolute_delta_points: 15.0
+  source_aware_header: true
+  exact_line_count: 2
+  dispatch_interval_minutes: 5
+lifecycle_hours:
+  1h: 24
+  6h: 48
+  24h: 72
+  7d: 168
+  30d: 720
+retention:
+  release_count: 3
+  candidate_failure_count: 3
+  validation_database_hours: 6
+status:
+  production_timer_should_run: true
+  telegram_timer_should_run: true
+  kalshi_public_enabled: true
+  intelligence_memos_enabled: false
+  story_detail_pages_enabled: false
+  x_and_linkedin_server_posting_enabled: false
+  complete_suite: "757 passed, 6 skipped, 29 subtests"

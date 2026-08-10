@@ -1,0 +1,14 @@
+[Unit]
+Description=PMN live 15-minute cycle with Hermes editorial control
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/ubuntu/pmn
+ExecStart=/bin/bash /home/ubuntu/pmn/ops/hermes/pmn_live_cycle.sh
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=default.target

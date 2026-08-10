@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Solana">
+  <defs>
+    <linearGradient id="sol" x1="10" x2="54" y1="12" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00ffa3"/>
+      <stop offset=".5" stop-color="#dc1fff"/>
+      <stop offset="1" stop-color="#00d8ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="13" y="15" width="38" height="8" rx="3" fill="url(#sol)" transform="skewX(-16)"/>
+  <rect x="13" y="28" width="38" height="8" rx="3" fill="url(#sol)" transform="skewX(-16)"/>
+  <rect x="13" y="41" width="38" height="8" rx="3" fill="url(#sol)" transform="skewX(-16)"/>
+</svg>

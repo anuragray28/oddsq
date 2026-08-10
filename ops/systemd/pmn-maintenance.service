@@ -1,0 +1,15 @@
+[Unit]
+Description=OddsQ scheduled SQLite maintenance window
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/home/ubuntu/pmn
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/etc/pmn/pmn.env
+EnvironmentFile=-/etc/pmn/mysql.env
+EnvironmentFile=-/etc/pmn/telegram.env
+ExecStart=/usr/bin/python3 /home/ubuntu/pmn/scripts/run_maintenance_window.py --run-now
+TimeoutStartSec=55min

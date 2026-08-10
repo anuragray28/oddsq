@@ -1,0 +1,4 @@
+/* Certain News should scroll continuously, matching Asset Price Odds. */
+.certain-panel .intel-scroll-track {
+  animation-timing-function: linear !important;
+}

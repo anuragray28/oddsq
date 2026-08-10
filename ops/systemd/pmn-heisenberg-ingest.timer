@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh OddsQ Heisenberg evidence between editorial cycles
+
+[Timer]
+OnCalendar=*-*-* *:15,30,45:00
+Persistent=true
+AccuracySec=15s
+
+[Install]
+WantedBy=timers.target

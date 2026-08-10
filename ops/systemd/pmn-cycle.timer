@@ -1,0 +1,14 @@
+[Unit]
+Description=Run OddsQ canonical editorial cycle hourly
+
+[Timer]
+# An explicit wall-clock schedule survives reboots and is visible to systemctl.
+# Starting an already-active oneshot service is a no-op, so a slow cycle cannot
+# overlap a second publisher.
+OnCalendar=hourly
+Persistent=true
+AccuracySec=15s
+Unit=pmn-cycle.service
+
+[Install]
+WantedBy=timers.target

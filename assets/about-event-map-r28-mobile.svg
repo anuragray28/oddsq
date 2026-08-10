@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 594" role="img" aria-labelledby="title desc">
+  <title id="title">Three WTI market moves become one finished OddsQ article</title>
+  <desc id="desc">Illustrative WTI market changes feed a finished OddsQ article about an 80 to 85 dollar range for the end of August.</desc>
+  <defs>
+    <linearGradient id="inputSurface" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#181e1f"/>
+      <stop offset="1" stop-color="#0b0f10"/>
+    </linearGradient>
+    <linearGradient id="articleSurface" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1c15"/>
+      <stop offset="1" stop-color="#0c1010"/>
+    </linearGradient>
+  </defs>
+  <rect width="390" height="594" rx="18" fill="#0a0e0f"/>
+  <text x="24" y="31" fill="#8e9994" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing=".9">MARKET INPUTS</text>
+
+  <rect x="24" y="46" width="342" height="61" rx="12" fill="url(#inputSurface)" stroke="#4a3133"/>
+  <text x="44" y="70" fill="#8e9994" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" letter-spacing=".7">RELATED WTI MARKET</text>
+  <text x="44" y="94" fill="#f5f4ee" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700">WTI below $80</text>
+  <text x="344" y="94" text-anchor="end" fill="#e36b67" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">↓ 5 pts</text>
+
+  <rect x="24" y="124" width="342" height="61" rx="12" fill="url(#inputSurface)" stroke="#595b30"/>
+  <text x="44" y="148" fill="#8e9994" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" letter-spacing=".7">RELATED WTI MARKET</text>
+  <text x="44" y="172" fill="#f5f4ee" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700">WTI $80 to $85</text>
+  <text x="344" y="172" text-anchor="end" fill="#65cb96" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">↑ 10 pts</text>
+
+  <rect x="24" y="202" width="342" height="61" rx="12" fill="url(#inputSurface)" stroke="#4a3133"/>
+  <text x="44" y="226" fill="#8e9994" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" letter-spacing=".7">RELATED WTI MARKET</text>
+  <text x="44" y="250" fill="#f5f4ee" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700">WTI above $85</text>
+  <text x="344" y="250" text-anchor="end" fill="#e36b67" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">↓ 10 pts</text>
+
+  <path d="M195 263v34" fill="none" stroke="#5a6663" stroke-width="2"/>
+  <circle cx="195" cy="300" r="4" fill="#f1c928"/>
+  <path d="M195 304v18" fill="none" stroke="#f1c928" stroke-width="2.5"/>
+  <path d="M188 316l7 8 7-8" fill="none" stroke="#f1c928" stroke-width="2.5"/>
+
+  <text x="24" y="348" fill="#8e9994" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing=".9">CURATED ARTICLE</text>
+  <rect x="24" y="362" width="342" height="204" rx="15" fill="url(#articleSurface)" stroke="#6a5d22"/>
+  <circle cx="46" cy="389" r="4" fill="#f1c928"/>
+  <text x="58" y="393" fill="#f1c928" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing=".7">24H · EVENT CONTEXT</text>
+  <text x="46" y="428" fill="#f5f4ee" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700">WTI crude oil is priced</text>
+  <text x="46" y="454" fill="#f5f4ee" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700">between $80 and $85</text>
+  <text x="46" y="480" fill="#f5f4ee" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700">for the end of August.</text>
+  <path d="M46 497h298" stroke="#383c30"/>
+  <text x="46" y="523" fill="#65cb96" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">↑ 10 pts</text>
+  <text x="110" y="523" fill="#c4cac5" font-family="Inter, Arial, sans-serif" font-size="11">in the $80–$85 range</text>
+  <text x="46" y="550" fill="#aab2ae" font-family="Inter, Arial, sans-serif" font-size="10">Below $80 ↓5 · above $85 ↓10</text>
+</svg>

@@ -1,0 +1,6 @@
+/* A small reduction restores complete card headlines without changing the layout. */
+.market-card .card-title,
+.primary-window-grid .market-card .card-title,
+.window-market-grid .market-card .card-title {
+  font-size: 16px;
+}

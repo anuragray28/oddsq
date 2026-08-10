@@ -1,0 +1,24 @@
+[Unit]
+Description=OddsQ bounded SQLite retention (idle only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/home/ubuntu/pmn
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/etc/pmn/pmn.env
+EnvironmentFile=-/etc/pmn/mysql.env
+# Never contend with the publisher. `is-active` does not cover the long
+# activating state of this oneshot service, so inspect ActiveState explicitly.
+ExecCondition=/bin/sh -c 'state=$(/usr/bin/systemctl show pmn-cycle.service -p ActiveState --value); [ "$state" != activating ] && [ "$state" != active ] && [ "$state" != reloading ] && [ "$state" != deactivating ]'
+ExecStart=/usr/bin/flock -n /home/ubuntu/pmn/.pmn-retention.lock /usr/bin/python3 /home/ubuntu/pmn/scripts/run_retention.py
+ExecStopPost=/bin/sh -c '/usr/bin/python3 /home/ubuntu/pmn/scripts/record_retention_exit.py --service-result="$SERVICE_RESULT" --exit-code="$EXIT_CODE" --exit-status="$EXIT_STATUS"'
+Nice=19
+IOSchedulingClass=idle
+CPUQuota=20%
+MemoryMax=256M
+# Internal work is capped at 45 seconds. This outer guard catches a stalled
+# network/archive operation without letting retention approach the next cycle.
+TimeoutStartSec=75

@@ -1,0 +1,6 @@
+/* Final compact scale for complete move-card headlines at every surface. */
+.market-card .card-title,
+.primary-window-grid .market-card .card-title,
+.window-market-grid .market-card .card-title {
+  font-size: 15px;
+}

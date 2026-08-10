@@ -1,0 +1,23 @@
+{
+  "section": "asset_odds",
+  "version": "oddsq-v5-asset-odds-20260716.1",
+  "purpose": "Present an exact prediction-market asset threshold or methodologically valid range.",
+  "reader": "A reader comparing market-implied asset scenarios, not receiving investment advice.",
+  "eligible_candidates": ["supported asset", "active threshold market", "clear deadline", "valid probability ladder"],
+  "exclusion_rules": ["fabricated range", "incompatible thresholds", "expired market", "investment recommendation"],
+  "input_schema": "Asset, exact thresholds, probabilities, deadline, movement, venue, and source links.",
+  "output_schema": "asset, thresholdOrRange, deadline, probability, movement, venue, marketUrl",
+  "headline_word_limit": {"minimum": 2, "maximum": 8},
+  "summary_limit": "One compact rail row.",
+  "tone": "Factual, compact, methodologically explicit.",
+  "freshness": "Current active threshold ladder.",
+  "lifespan": "Until the deadline, resolution, or ladder changes materially.",
+  "validation": ["range methodology", "threshold identity", "deadline", "numeric fidelity", "source URL"],
+  "minimum_model": "gpt-5.4-class-or-stronger",
+  "quality_threshold": 8.5,
+  "instructions": [
+    "State the exact threshold or valid implied range and deadline.",
+    "Never fabricate a range from one market or call probability a certain forecast.",
+    "Do not recommend buying or selling the asset."
+  ]
+}

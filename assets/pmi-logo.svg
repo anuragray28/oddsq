@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Prediction Market Intel logo">
+  <defs>
+    <linearGradient id="pmiGold" x1="20" y1="10" x2="78" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe07a"/>
+      <stop offset="0.48" stop-color="#ffd24a"/>
+      <stop offset="1" stop-color="#9c771f"/>
+    </linearGradient>
+    <linearGradient id="pmiBlue" x1="16" y1="80" x2="84" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0d4dff"/>
+      <stop offset="1" stop-color="#5aa2ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="80" height="80" rx="22" fill="#070707" stroke="#322b18" stroke-width="2"/>
+  <path d="M28 62V34h12.5c9.6 0 15.5 5.2 15.5 13.8S50.1 62 40.5 62H28Z" fill="none" stroke="url(#pmiGold)" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M51 62V34h17" fill="none" stroke="url(#pmiBlue)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M51 48h14" fill="none" stroke="#f7f3e8" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+  <circle cx="68" cy="34" r="4" fill="#ffd24a"/>
+</svg>

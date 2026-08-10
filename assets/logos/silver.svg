@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Silver">
+  <defs>
+    <linearGradient id="silver-bar" x1="8" x2="56" y1="12" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".45" stop-color="#b9c2cc"/>
+      <stop offset="1" stop-color="#5f6a78"/>
+    </linearGradient>
+  </defs>
+  <path d="M12 42h28l8-14H20z" fill="url(#silver-bar)" stroke="#eef3f8" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M22 27h28l8-14H30z" fill="url(#silver-bar)" stroke="#dfe7ef" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M40 42l10-15 8-14v26L49 53z" fill="#7f8996" stroke="#dfe7ef" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M12 42l28 1 9 10H20z" fill="#aeb8c4" stroke="#eef3f8" stroke-width="2" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560">
+  <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#100f0c"/><stop offset=".55" stop-color="#9b6a16"/><stop offset="1" stop-color="#ffd166"/></linearGradient></defs>
+  <rect width="900" height="560" fill="url(#g)"/>
+  <circle cx="520" cy="286" r="138" fill="#f8c34f" stroke="#fff2b8" stroke-width="14"/>
+  <text x="520" y="338" text-anchor="middle" font-family="Georgia,serif" font-size="170" font-weight="800" fill="#3b2600">B</text>
+  <path d="M190 380l90-120 72 44 86-122 74 48" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+  <text x="58" y="92" font-family="Georgia,serif" font-size="46" font-weight="800" fill="#fff">OddsQ</text>
+</svg>

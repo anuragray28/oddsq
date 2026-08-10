@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="980" viewBox="0 0 1800 980" role="img" aria-labelledby="title desc">
+  <title id="title">PMN Backend Connection Map</title>
+  <desc id="desc">Diagram showing how public prediction-market sources flow into collectors, SQLite storage, signal detection, curation, publisher outputs, and the frontend.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07111f"/>
+      <stop offset="100%" stop-color="#0d1628"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f1b31"/>
+      <stop offset="100%" stop-color="#0a1323"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+    <style>
+      .bg { fill: url(#bg); }
+      .title { fill: #eef4ff; font: 800 34px "Segoe UI", Arial, sans-serif; letter-spacing: -0.02em; }
+      .subtitle { fill: #94a3b8; font: 500 16px "Segoe UI", Arial, sans-serif; }
+      .label { fill: #e2e8f0; font: 700 18px "Segoe UI", Arial, sans-serif; }
+      .small { fill: #cbd5e1; font: 500 14px "Segoe UI", Arial, sans-serif; }
+      .tiny { fill: #94a3b8; font: 500 12px "Segoe UI", Arial, sans-serif; }
+      .panel { fill: url(#panel); stroke: #24324a; stroke-width: 2; rx: 18; }
+      .box { fill: #0b1627; stroke: #334155; stroke-width: 2; rx: 16; }
+      .box-green { fill: rgba(16,185,129,0.10); stroke: #10b981; stroke-width: 2.5; rx: 16; }
+      .box-blue { fill: rgba(37,99,235,0.10); stroke: #2563eb; stroke-width: 2.5; rx: 16; }
+      .box-amber { fill: rgba(245,158,11,0.10); stroke: #f59e0b; stroke-width: 2.5; rx: 16; }
+      .box-red { fill: rgba(239,68,68,0.10); stroke: #ef4444; stroke-width: 2.5; rx: 16; }
+      .arrow { stroke: #7dd3fc; stroke-width: 3.5; fill: none; marker-end: url(#arrowhead); }
+      .arrow-green { stroke: #34d399; stroke-width: 3.5; fill: none; marker-end: url(#arrowheadGreen); }
+      .arrow-amber { stroke: #fbbf24; stroke-width: 3.5; fill: none; marker-end: url(#arrowheadAmber); }
+      .arrow-red { stroke: #f87171; stroke-width: 3.5; fill: none; marker-end: url(#arrowheadRed); }
+      .pill { fill: #12233b; stroke: #334155; stroke-width: 1.5; rx: 999; }
+      .legend { fill: #0b1627; stroke: #273449; stroke-width: 2; rx: 16; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7dd3fc" />
+    </marker>
+    <marker id="arrowheadGreen" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399" />
+    </marker>
+    <marker id="arrowheadAmber" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24" />
+    </marker>
+    <marker id="arrowheadRed" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f87171" />
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1800" height="980" />
+
+  <text class="title" x="60" y="64">PredictionMarketNews Backend Connection Map</text>
+  <text class="subtitle" x="60" y="92">Public source data flows through collectors, storage, signal detection, curation, and publisher outputs before the frontend reads it.</text>
+
+  <rect class="legend" x="60" y="122" width="1680" height="74" />
+  <rect class="pill" x="84" y="141" width="220" height="34" rx="17" />
+  <text class="small" x="104" y="163">Solid line: data flow</text>
+  <rect class="pill" x="326" y="141" width="240" height="34" rx="17" />
+  <text class="small" x="346" y="163">Green: always-on loop</text>
+  <rect class="pill" x="586" y="141" width="245" height="34" rx="17" />
+  <text class="small" x="606" y="163">Blue: publication outputs</text>
+  <rect class="pill" x="851" y="141" width="250" height="34" rx="17" />
+  <text class="small" x="871" y="163">Amber: customer/API paths</text>
+  <rect class="pill" x="1121" y="141" width="270" height="34" rx="17" />
+  <text class="small" x="1141" y="163">Red: serious-news gate</text>
+
+  <rect class="panel" x="60" y="240" width="240" height="500" />
+  <text class="label" x="88" y="278">Source Inputs</text>
+  <rect class="box" x="84" y="310" width="192" height="74" />
+  <text class="small" x="108" y="342">Polymarket</text>
+  <text class="tiny" x="108" y="364">Gamma / market snapshots</text>
+  <rect class="box" x="84" y="400" width="192" height="74" />
+  <text class="small" x="108" y="432">Kalshi</text>
+  <text class="tiny" x="108" y="454">Events / hydrated markets</text>
+  <rect class="box" x="84" y="490" width="192" height="74" />
+  <text class="small" x="108" y="522">Galaxy Research</text>
+  <text class="tiny" x="108" y="544">Context / research notes</text>
+  <rect class="box" x="84" y="580" width="192" height="74" />
+  <text class="small" x="108" y="612">Historical backfill</text>
+  <text class="tiny" x="108" y="634">6 months+ of snapshots</text>
+  <rect class="box" x="84" y="670" width="192" height="46" />
+  <text class="tiny" x="108" y="698">Public data only</text>
+
+  <rect class="panel" x="340" y="240" width="240" height="500" />
+  <text class="label" x="368" y="278">Collectors</text>
+  <rect class="box-green" x="364" y="310" width="192" height="74" />
+  <text class="small" x="388" y="342">HTTP fetch layer</text>
+  <text class="tiny" x="388" y="364">Timeouts, retries, UA</text>
+  <rect class="box-green" x="364" y="400" width="192" height="74" />
+  <text class="small" x="388" y="432">Raw archive</text>
+  <text class="tiny" x="388" y="454">out/raw/... JSON</text>
+  <rect class="box-green" x="364" y="490" width="192" height="74" />
+  <text class="small" x="388" y="522">Normalizers</text>
+  <text class="tiny" x="388" y="544">Stable market IDs</text>
+  <rect class="box-green" x="364" y="580" width="192" height="74" />
+  <text class="small" x="388" y="612">Snapshot writer</text>
+  <text class="tiny" x="388" y="634">SQLite upserts</text>
+  <rect class="box-green" x="364" y="670" width="192" height="46" />
+  <text class="tiny" x="388" y="698">Repeated runs OK</text>
+
+  <rect class="panel" x="620" y="240" width="260" height="500" />
+  <text class="label" x="648" y="278">Core Engine</text>
+  <rect class="box-blue" x="644" y="310" width="212" height="74" />
+  <text class="small" x="668" y="342">SQLite storage</text>
+  <text class="tiny" x="668" y="364">markets + snapshots</text>
+  <rect class="box-blue" x="644" y="400" width="212" height="74" />
+  <text class="small" x="668" y="432">Delta detector</text>
+  <text class="tiny" x="668" y="454">10m / 1h / 24h / 7d</text>
+  <rect class="box-blue" x="644" y="490" width="212" height="74" />
+  <text class="small" x="668" y="522">Trigger engine</text>
+  <text class="tiny" x="668" y="544">repricing / threshold</text>
+  <rect class="box-blue" x="644" y="580" width="212" height="74" />
+  <text class="small" x="668" y="612">Curation + scoring</text>
+  <text class="tiny" x="668" y="634">Serious news gate</text>
+  <rect class="box-blue" x="644" y="670" width="212" height="46" />
+  <text class="tiny" x="668" y="698">Signals table</text>
+
+  <rect class="panel" x="940" y="240" width="300" height="500" />
+  <text class="label" x="968" y="278">Publishing Layer</text>
+  <rect class="box-amber" x="964" y="310" width="252" height="74" />
+  <text class="small" x="988" y="342">Reporter</text>
+  <text class="tiny" x="988" y="364">Validated story object</text>
+  <rect class="box-amber" x="964" y="400" width="252" height="74" />
+  <text class="small" x="988" y="432">Static story pages</text>
+  <text class="tiny" x="988" y="454">stories/&lt;slug&gt;.html</text>
+  <rect class="box-amber" x="964" y="490" width="252" height="74" />
+  <text class="small" x="988" y="522">Frontend payload</text>
+  <text class="tiny" x="988" y="544">data.json</text>
+  <rect class="box-amber" x="964" y="580" width="252" height="74" />
+  <text class="small" x="988" y="612">Static API mirror</text>
+  <text class="tiny" x="988" y="634">out/api/v1/*.json</text>
+  <rect class="box-amber" x="964" y="670" width="252" height="46" />
+  <text class="tiny" x="988" y="698">Dashboard state</text>
+
+  <rect class="panel" x="1290" y="240" width="450" height="500" />
+  <text class="label" x="1318" y="278">Consumers</text>
+  <rect class="box" x="1314" y="310" width="180" height="74" />
+  <text class="small" x="1338" y="342">Public frontend</text>
+  <text class="tiny" x="1338" y="364">Reads data.json</text>
+  <rect class="box" x="1516" y="310" width="180" height="74" />
+  <text class="small" x="1540" y="342">Story pages</text>
+  <text class="tiny" x="1540" y="364">PMN-owned articles</text>
+  <rect class="box" x="1314" y="400" width="180" height="74" />
+  <text class="small" x="1338" y="432">API buyers</text>
+  <text class="tiny" x="1338" y="454">Signals + stories</text>
+  <rect class="box" x="1516" y="400" width="180" height="74" />
+  <text class="small" x="1540" y="432">Dashboard</text>
+  <text class="tiny" x="1540" y="454">Operator / investor view</text>
+  <rect class="box" x="1314" y="490" width="180" height="74" />
+  <text class="small" x="1338" y="522">Social queue</text>
+  <text class="tiny" x="1338" y="544">Approval only</text>
+  <rect class="box" x="1516" y="490" width="180" height="74" />
+  <text class="small" x="1540" y="522">X / social later</text>
+  <text class="tiny" x="1540" y="544">Disabled by default</text>
+  <rect class="box-red" x="1410" y="584" width="180" height="74" />
+  <text class="small" x="1434" y="616">Serious-news gate</text>
+  <text class="tiny" x="1434" y="638">Blocks sports/weird</text>
+
+  <path class="arrow-green" d="M 276 347 C 310 347, 315 347, 364 347" />
+  <path class="arrow-green" d="M 276 437 C 310 437, 315 437, 364 437" />
+  <path class="arrow-green" d="M 276 527 C 310 527, 315 527, 364 527" />
+  <path class="arrow-green" d="M 276 617 C 310 617, 315 617, 364 617" />
+
+  <path class="arrow" d="M 556 527 C 590 527, 595 527, 644 527" />
+  <path class="arrow" d="M 556 617 C 590 617, 595 617, 644 617" />
+  <path class="arrow" d="M 856 527 C 900 527, 904 527, 964 527" />
+  <path class="arrow" d="M 856 617 C 900 617, 904 617, 964 617" />
+  <path class="arrow" d="M 1216 527 C 1260 527, 1270 527, 1314 527" />
+  <path class="arrow" d="M 1216 437 C 1260 437, 1270 437, 1314 437" />
+  <path class="arrow" d="M 1216 347 C 1260 347, 1270 347, 1314 347" />
+  <path class="arrow" d="M 1216 617 C 1260 617, 1270 617, 1410 617" />
+
+  <path class="arrow-amber" d="M 1386 437 C 1400 437, 1400 437, 1516 437" />
+  <path class="arrow-amber" d="M 1386 527 C 1400 527, 1400 527, 1516 527" />
+  <path class="arrow-amber" d="M 1566 437 C 1580 437, 1580 437, 1656 437" />
+  <path class="arrow-amber" d="M 1566 347 C 1580 347, 1580 347, 1656 347" />
+
+  <path class="arrow-red" d="M 1620 622 C 1660 622, 1660 622, 1660 586" />
+
+  <text class="tiny" x="82" y="808">Connection point 1: public source data enters through collectors.</text>
+  <text class="tiny" x="82" y="828">Connection point 2: SQLite is the single local memory store.</text>
+  <text class="tiny" x="82" y="848">Connection point 3: signals only become content after curation and validation.</text>
+  <text class="tiny" x="82" y="868">Connection point 4: frontend reads generated files, not the database directly.</text>
+  <text class="tiny" x="82" y="888">Connection point 5: API/social/dashboard are additional outputs from the same curated backend.</text>
+
+  <rect class="box" x="1290" y="790" width="450" height="104" />
+  <text class="small" x="1318" y="824">Simple mental model</text>
+  <text class="tiny" x="1318" y="848">Sources -> Store -> Detect -> Curate -> Publish -> Frontend/API/Social</text>
+  <text class="tiny" x="1318" y="872">If the backend does not rerun, the frontend stays on the last published files.</text>
+</svg>

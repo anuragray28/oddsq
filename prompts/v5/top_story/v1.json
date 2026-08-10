@@ -1,0 +1,31 @@
+{
+  "section": "top_story",
+  "version": "oddsq-v5-top-story-20260809.1",
+  "purpose": "Explain the single highest-value prediction-market development.",
+  "reader": "A time-constrained reader seeking the most consequential market signal.",
+  "eligible_candidates": ["major public relevance", "meaningful movement", "strong market quality", "coherent event context"],
+  "exclusion_rules": ["trivial market", "expired event", "low-liquidity spike", "duplicate story", "unsupported narrative"],
+  "input_schema": "Exact event packet plus deterministic movement evidence and related branches.",
+  "output_schema": "headline, cardHeadline, tickerLabel, subtitle, body, caveat",
+  "headline_word_limit": {"minimum": 7, "maximum": 16},
+  "summary_limit": "One or two compact lines.",
+  "tone": "Specific, human, neutral, authoritative.",
+  "freshness": "Current and useful at publication time.",
+  "lifespan": "Until superseded, stale, or the event resolves.",
+  "validation": ["deterministic facts", "numeric fidelity", "event grouping", "independent judge", "surface fit"],
+  "minimum_model": "gpt-5.4-class-or-stronger",
+  "quality_threshold": 9.0,
+  "instructions": [
+    "Identify the broader real-world event and strongest reader angle, not merely a price move.",
+    "Use verified sibling-market movement as the Top Story subtitle when it adds a meaningful competing outcome or opposing shift; do not repeat the primary headline in different words.",
+    "Keep the selected primary branch as the main headline claim, but use supplied event thinking to phrase the broader contest or outcome clearly.",
+    "Provide complete, self-contained context from A to Z so the story is never vague, incomplete, or half-informative. Include specific location names (e.g. 'Litani River'), target dates (e.g. 'July 31'), or key entities whenever essential to make the headline and story fully clear. Do not force dates or locations mechanically if not needed for clarity, but never omit crucial context that leaves the reader guessing.",
+    "If the source question names an explicit deadline, preserve that exact deadline in the headline.",
+    "Use sentence case rather than title case.",
+    "Use only supplied evidence and never invent causality, numbers, rules, sources, or history.",
+    "State the meaningful movement, current market view, and why it matters.",
+    "Reject the candidate rather than fill the lead with weak copy.",
+    "Use digits for all quantities and dates. Use $ for USD monetary values, such as $80, $1,250, or $62,000–$64,000; never spell them out.",
+    "Do not begin a headline with the generic words 'Market' or 'Markets'; lead with the actual subject, event, traders, or specific expectation."
+  ]
+}

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PMN Product Design Graph — Offline</title>
+  <style>
+:root { color-scheme: dark; --bg:#020617; --panel:#0f172a; --text:#e2e8f0; --muted:#94a3b8; --cyan:#22d3ee; --green:#34d399; --violet:#a78bfa; --amber:#fbbf24; --rose:#fb7185; }
+* { box-sizing: border-box; }
+body { margin:0; background: radial-gradient(circle at 25% 0%, rgba(34,211,238,.10), transparent 30%), #020617; color:var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+.wrap { max-width: 1560px; margin: 0 auto; padding: 28px; }
+.header { display:flex; gap:18px; align-items:flex-start; justify-content:space-between; margin-bottom:18px; }
+h1 { margin:0 0 8px; font-size:30px; letter-spacing:-.03em; }
+.lede { margin:0; color:#bae6fd; line-height:1.5; max-width:1000px; }
+.badge { border:1px solid rgba(52,211,153,.5); color:#bbf7d0; background:rgba(6,78,59,.35); border-radius:999px; padding:8px 12px; white-space:nowrap; font-size:12px; }
+.graphCard { border:1px solid #1e293b; border-radius:18px; background:rgba(15,23,42,.72); box-shadow:0 24px 80px rgba(0,0,0,.35); overflow:auto; }
+svg { width:100%; min-width:1100px; height:auto; display:block; }
+.title { font-size:28px; font-weight:800; fill:#f8fafc; }
+.subtitle { font-size:14px; fill:#bae6fd; }
+.zone { fill:rgba(15,23,42,.34); stroke-width:1.6; stroke-dasharray:8 6; }
+.zone.source { stroke:#94a3b8; }
+.zone.backend { stroke:#34d399; }
+.zone.editorial { stroke:#a78bfa; }
+.zone.product { stroke:#22d3ee; }
+.zone.qa { stroke:#fbbf24; }
+.zoneTitle { font-size:16px; font-weight:800; fill:#f8fafc; }
+.zoneHint { font-size:11px; fill:#94a3b8; }
+.flow { fill:none; stroke:#7dd3fc; stroke-width:3; opacity:.8; }
+.flow.green { stroke:#34d399; } .flow.amber { stroke:#fbbf24; } .flow.rose { stroke:#fb7185; } .flow.dashed { stroke-dasharray:9 8; }
+.node rect { width:240px; height:92px; x:0; y:0; rx:12; stroke-width:1.6; filter:url(#softGlow); }
+.node.external rect { fill:rgba(30,41,59,.80); stroke:#94a3b8; }
+.node.backend rect { fill:rgba(6,78,59,.58); stroke:#34d399; }
+.node.store rect { fill:rgba(76,29,149,.55); stroke:#a78bfa; }
+.node.gate rect { fill:rgba(120,53,15,.58); stroke:#fbbf24; }
+.node.editorial rect { fill:rgba(58,31,104,.62); stroke:#c4b5fd; }
+.node.product rect { fill:rgba(8,51,68,.62); stroke:#22d3ee; }
+.node.frontend rect { fill:rgba(14,116,144,.50); stroke:#67e8f9; }
+.node.qa rect { fill:rgba(120,53,15,.50); stroke:#fbbf24; }
+.node.off rect { fill:rgba(136,19,55,.52); stroke:#fb7185; stroke-dasharray:6 5; }
+.nTitle { font-size:16px; font-weight:800; fill:#fff; transform:translate(16px,27px); }
+.nSub { font-size:12px; fill:#dbeafe; transform:translate(16px,52px); }
+.nTiny { font-size:10px; fill:#94a3b8; transform:translate(16px,74px); }
+.note { fill:rgba(15,23,42,.82); stroke:#334155; }
+.noteTitle { font-size:15px; font-weight:800; fill:#fef3c7; }
+.noteText { font-size:12px; fill:#cbd5e1; }
+.legendTitle { font-size:13px; fill:#e2e8f0; font-weight:800; }
+.legend { stroke-width:1.2; } .legend.external{fill:rgba(30,41,59,.80);stroke:#94a3b8}.legend.backend{fill:rgba(6,78,59,.58);stroke:#34d399}.legend.editorial{fill:rgba(58,31,104,.62);stroke:#c4b5fd}.legend.product{fill:rgba(8,51,68,.62);stroke:#22d3ee}.legend.qa{fill:rgba(120,53,15,.50);stroke:#fbbf24}.legend.off{fill:rgba(136,19,55,.52);stroke:#fb7185;stroke-dasharray:4 3}.legendText{font-size:12px;fill:#cbd5e1;}
+.grid { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:16px; margin-top:18px; }
+.card { border:1px solid #1e293b; background:rgba(15,23,42,.74); border-radius:16px; padding:18px; min-height:150px; }
+.card h2 { margin:0 0 10px; font-size:16px; color:#f8fafc; display:flex; align-items:center; gap:8px; }
+.dot { width:10px; height:10px; border-radius:999px; background:#22d3ee; box-shadow:0 0 16px currentColor; display:inline-block; }
+.dot.green{background:#34d399}.dot.amber{background:#fbbf24}.dot.rose{background:#fb7185}.dot.violet{background:#a78bfa}
+ul { margin:0; padding-left:20px; color:#cbd5e1; line-height:1.55; }
+.kv { display:grid; grid-template-columns:180px 1fr; gap:7px 12px; font-size:13px; color:#cbd5e1; }
+.kv b { color:#fef3c7; font-weight:700; }
+.path { color:#93c5fd; }
+.footer { color:#64748b; font-size:12px; margin:18px 0 0; line-height:1.5; }
+@media (max-width: 980px) { .grid { grid-template-columns:1fr; } .header{display:block}.badge{display:inline-block;margin-top:12px}.wrap{padding:18px} }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="header">
+      <div>
+        <h1>PMN Product Design Graph</h1>
+        <p class="lede">A Machinations-style product map for a non-coder: it shows the resources PMN creates, the gates they pass through, and the loops that keep the website trustworthy. This file is self-contained and works offline.</p>
+      </div>
+      <div class="badge">Saved offline · 2026-07-01T16:01:32.699841Z</div>
+    </section>
+
+    <section class="graphCard">
+<svg id="pmnGraph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1320" role="img" aria-label="PMN product design graph showing market data, evidence, editorial, publishing, and quality loops">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.55"/>
+    </pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#7dd3fc"/></marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#34d399"/></marker>
+    <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#fbbf24"/></marker>
+    <marker id="arrowRose" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#fb7185"/></marker>
+    <filter id="softGlow"><feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#38bdf8" flood-opacity="0.25"/></filter>
+  </defs>
+
+  <rect width="1800" height="1320" fill="#020617"/>
+  <rect width="1800" height="1320" fill="url(#grid)" opacity="0.85"/>
+
+  <text x="40" y="48" class="title">PMN Product Design Graph</text>
+  <text x="40" y="76" class="subtitle">Offline, non-engineer map of how Polymarket data becomes PMN intelligence, stories, website surfaces, QA, and feedback loops.</text>
+
+  <!-- Boundaries -->
+  <rect class="zone source" x="35" y="105" width="275" height="650" rx="18"/>
+  <text x="58" y="135" class="zoneTitle">1. MARKET WORLD</text>
+  <text x="58" y="157" class="zoneHint">raw facts only; no writing</text>
+
+  <rect class="zone backend" x="340" y="105" width="390" height="650" rx="18"/>
+  <text x="363" y="135" class="zoneTitle">2. EVIDENCE ENGINE</text>
+  <text x="363" y="157" class="zoneHint">prove what moved, when, and why it qualifies</text>
+
+  <rect class="zone editorial" x="760" y="105" width="405" height="650" rx="18"/>
+  <text x="783" y="135" class="zoneTitle">3. INTELLIGENCE + EDITORIAL</text>
+  <text x="783" y="157" class="zoneHint">turn evidence into reader-useful PMN decisions</text>
+
+  <rect class="zone product" x="1195" y="105" width="560" height="650" rx="18"/>
+  <text x="1218" y="135" class="zoneTitle">4. PUBLIC PRODUCT</text>
+  <text x="1218" y="157" class="zoneHint">static website + APIs render what backend selected</text>
+
+  <rect class="zone qa" x="35" y="795" width="1720" height="365" rx="18"/>
+  <text x="58" y="827" class="zoneTitle">5. QUALITY / OPERATIONS / LEARNING LOOP</text>
+  <text x="58" y="849" class="zoneHint">protect trust, prevent broken frontend edits, keep owner feedback durable</text>
+
+  <!-- Arrows behind nodes -->
+  <path class="flow" d="M285 230 C330 230 335 230 380 230" marker-end="url(#arrow)"/>
+  <path class="flow" d="M285 415 C330 415 335 415 380 415" marker-end="url(#arrow)"/>
+  <path class="flow" d="M650 230 C700 230 720 230 800 230" marker-end="url(#arrowGreen)"/>
+  <path class="flow" d="M650 405 C710 405 725 405 800 405" marker-end="url(#arrowGreen)"/>
+  <path class="flow amber" d="M1080 230 C1140 230 1160 230 1235 230" marker-end="url(#arrowAmber)"/>
+  <path class="flow amber" d="M1080 405 C1140 405 1160 405 1235 405" marker-end="url(#arrowAmber)"/>
+  <path class="flow amber" d="M1080 585 C1140 585 1160 585 1235 585" marker-end="url(#arrowAmber)"/>
+  <path class="flow" d="M1475 700 C1475 760 1375 790 1210 830" marker-end="url(#arrow)"/>
+  <path class="flow green" d="M875 970 C815 865 650 795 535 720" marker-end="url(#arrowGreen)"/>
+  <path class="flow rose dashed" d="M1510 455 C1620 455 1640 825 1515 885" marker-end="url(#arrowRose)"/>
+  <path class="flow rose dashed" d="M330 1030 C245 980 170 880 170 735" marker-end="url(#arrowRose)"/>
+
+  <!-- Source nodes -->
+  <g class="node external" transform="translate(65 185)"><rect/><text class="nTitle">Polymarket Events</text><text class="nSub">events, markets, branches</text><text class="nTiny">owner rule: Polymarket-only launch</text></g>
+  <g class="node external" transform="translate(65 310)"><rect/><text class="nTitle">Market Identity</text><text class="nSub">eventId, marketId, token IDs</text><text class="nTiny">prevents wrong links + branch mixups</text></g>
+  <g class="node external" transform="translate(65 435)"><rect/><text class="nTitle">Live Prices + Volume</text><text class="nSub">probability, liquidity, volume</text><text class="nTiny">current market state</text></g>
+  <g class="node external" transform="translate(65 560)"><rect/><text class="nTitle">Owner Vision</text><text class="nSub">premium prediction-market news</text><text class="nTiny">9/10+ surfaces, no filler</text></g>
+
+  <!-- Evidence nodes -->
+  <g class="node backend" transform="translate(380 185)"><rect/><text class="nTitle">Fetch + Normalize</text><text class="nSub">Gamma API → clean PMN records</text><text class="nTiny">Python; no invented facts</text></g>
+  <g class="node store" transform="translate(380 310)"><rect/><text class="nTitle">SQLite Memory</text><text class="nSub">markets, events, snapshots</text><text class="nTiny">identity + history survive cycles</text></g>
+  <g class="node backend" transform="translate(380 435)"><rect/><text class="nTitle">Heisenberg + Local Cache</text><text class="nSub">candles + recent PMN snapshots</text><text class="nTiny">long windows need explicit evidence</text></g>
+  <g class="node gate" transform="translate(380 560)"><rect/><text class="nTitle">Official Window Ledger</text><text class="nSub">1h · 8h · 24h · 7d · 30d</text><text class="nTiny">checked / skipped / provider recorded</text></g>
+
+  <!-- Editorial nodes -->
+  <g class="node editorial" transform="translate(800 185)"><rect/><text class="nTitle">Event Thinking</text><text class="nSub">group markets by real event</text><text class="nTiny">knows branch vs event context</text></g>
+  <g class="node gate" transform="translate(800 310)"><rect/><text class="nTitle">Movement Evidence</text><text class="nSub">delta, provider, volume, window</text><text class="nTiny">facts before copy</text></g>
+  <g class="node editorial" transform="translate(800 435)"><rect/><text class="nTitle">Candidate Selection</text><text class="nSub">owner thresholds + public relevance</text><text class="nTiny">remove weak / stale / low-trust rows</text></g>
+  <g class="node editorial" transform="translate(800 560)"><rect/><text class="nTitle">Story + Surface Allocation</text><text class="nSub">lead, ticker, Asset Odds, board</text><text class="nTiny">one market should not flood every slot</text></g>
+
+  <!-- Public nodes -->
+  <g class="node product" transform="translate(1235 185)"><rect/><text class="nTitle">Homepage Contract</text><text class="nSub">out/frontend/v2/home.json</text><text class="nTiny">the frontend's main source of truth</text></g>
+  <g class="node product" transform="translate(1235 310)"><rect/><text class="nTitle">Static APIs</text><text class="nSub">liveMoves · signals · stories</text><text class="nTiny">API mirrors must not drift from homepage</text></g>
+  <g class="node product" transform="translate(1235 435)"><rect/><text class="nTitle">Story Pages</text><text class="nSub">stories/*.html</text><text class="nTiny">News Brief + Market Context + CTA</text></g>
+  <g class="node frontend" transform="translate(1235 560)"><rect/><text class="nTitle">Reader Website</text><text class="nSub">top story · ticker · Asset Odds · shifts</text><text class="nTiny">static browser render; no truth inference</text></g>
+
+  <g class="node off" transform="translate(1505 250)"><rect/><text class="nTitle">Social Posting</text><text class="nSub">OFF unless explicitly enabled</text><text class="nTiny">dry-run + approval gates only</text></g>
+  <g class="node off" transform="translate(1505 375)"><rect/><text class="nTitle">Generated Images</text><text class="nSub">OFF until owner re-enables</text><text class="nTiny">source images only when grounded</text></g>
+  <g class="node frontend" transform="translate(1505 500)"><rect/><text class="nTitle">Non-coder UI Surfaces</text><text class="nSub">plain cards, columns, buttons</text><text class="nTiny">must be visually understandable</text></g>
+
+  <!-- QA Loop nodes -->
+  <g class="node qa" transform="translate(75 885)"><rect/><text class="nTitle">Frontend Contract Gate</text><text class="nSub">protects home.json, APIs, DOM IDs</text><text class="nTiny">run before frontend redesign claims</text></g>
+  <g class="node qa" transform="translate(360 885)"><rect/><text class="nTitle">Public QA Gate</text><text class="nSub">safe_to_publish + quality score</text><text class="nTiny">blocks missing sources / broken stories</text></g>
+  <g class="node qa" transform="translate(645 885)"><rect/><text class="nTitle">Component Health</text><text class="nSub">source, cycle, Heisenberg, web</text><text class="nTiny">separates uptime from product quality</text></g>
+  <g class="node qa" transform="translate(930 885)"><rect/><text class="nTitle">Token ROI / Cost Gate</text><text class="nSub">Hermes only where it adds value</text><text class="nTiny">cheap = smart, not low-quality</text></g>
+  <g class="node qa" transform="translate(1215 885)"><rect/><text class="nTitle">Owner Feedback Memory</text><text class="nSub">working log + backend/frontend docs</text><text class="nTiny">prevents context-window amnesia</text></g>
+  <g class="node qa" transform="translate(1500 885)"><rect/><text class="nTitle">Manual Review</text><text class="nSub">owner/Hermes yes-no quality gate</text><text class="nTiny">premium public standard</text></g>
+
+  <!-- Loop annotations -->
+  <rect class="note" x="75" y="1035" width="490" height="85" rx="12"/>
+  <text x="98" y="1065" class="noteTitle">Main product loop</text>
+  <text x="98" y="1090" class="noteText">Markets → evidence → candidates → website → QA → feedback → next cycle.</text>
+
+  <rect class="note" x="610" y="1035" width="515" height="85" rx="12"/>
+  <text x="633" y="1065" class="noteTitle">Owner's core design rule</text>
+  <text x="633" y="1090" class="noteText">Python proves facts. Hermes/product logic makes the output premium and coherent.</text>
+
+  <rect class="note" x="1170" y="1035" width="515" height="85" rx="12"/>
+  <text x="1193" y="1065" class="noteTitle">Never silently break this</text>
+  <text x="1193" y="1090" class="noteText">Frontend edits must preserve data, source links, story pages, and window truth.</text>
+
+  <!-- Legend -->
+  <g transform="translate(75 1205)">
+    <text class="legendTitle" x="0" y="0">Legend:</text>
+    <rect class="legend external" x="80" y="-18" width="28" height="16" rx="4"/><text class="legendText" x="116" y="-5">external/raw</text>
+    <rect class="legend backend" x="225" y="-18" width="28" height="16" rx="4"/><text class="legendText" x="261" y="-5">backend evidence</text>
+    <rect class="legend editorial" x="410" y="-18" width="28" height="16" rx="4"/><text class="legendText" x="446" y="-5">editorial intelligence</text>
+    <rect class="legend product" x="640" y="-18" width="28" height="16" rx="4"/><text class="legendText" x="676" y="-5">public product</text>
+    <rect class="legend qa" x="820" y="-18" width="28" height="16" rx="4"/><text class="legendText" x="856" y="-5">QA / ops</text>
+    <rect class="legend off" x="990" y="-18" width="28" height="16" rx="4"/><text class="legendText" x="1026" y="-5">disabled unless owner enables</text>
+  </g>
+</svg>
+</section>
+
+    <section class="grid">
+      <article class="card">
+        <h2><span class="dot"></span>How to read the graph</h2>
+        <ul>
+          <li>Boxes are product components, not code tasks.</li>
+          <li>Arrows show resources flowing forward: raw markets become evidence, then candidates, then public stories/cards.</li>
+          <li>Yellow/rose boxes are gates: they can stop bad output before readers see it.</li>
+          <li>The bottom loop is the safety loop: QA and owner feedback improve the next cycle.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2><span class="dot green"></span>Current live artifact snapshot</h2>
+        <div class="kv">
+          <b>Latest cycle</b><span>2026-07-01T12:36:04.905258Z</span>
+          <b>Home generated</b><span>2026-07-01T12:35:03.994127Z</span>
+          <b>Lead story</b><span>Treg Taylor advance from 2026 odds slide from 37% to 20% over 7d</span>
+          <b>Public QA</b><span>pass · safe=yes · score=9.0</span>
+          <b>Surface counts</b><span>{&#x27;breaking&#x27;: 4, &#x27;assetPredictions&#x27;: 10, &#x27;signals&#x27;: 5}</span>
+          <b>Window rows</b><span>{&#x27;1h&#x27;: 3, &#x27;8h&#x27;: 0, &#x27;24h&#x27;: 0, &#x27;7d&#x27;: 1, &#x27;30d&#x27;: 1}</span>
+        </div>
+      </article>
+      <article class="card">
+        <h2><span class="dot amber"></span>Owner-level product rule</h2>
+        <ul>
+          <li>PMN is not a generic market dashboard.</li>
+          <li>It is prediction-market intelligence: event-aware, source-grounded, Polymarket-linked, and premium enough to read.</li>
+          <li>Python proves the evidence; Hermes/product logic acts as editor-in-chief and quality gate.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2><span class="dot violet"></span>Important resources in the PMN loop</h2>
+        <ul>
+          <li><b>Raw markets:</b> Polymarket event/market data.</li>
+          <li><b>Snapshots/candles:</b> time-series evidence.</li>
+          <li><b>Movement evidence:</b> window, delta, provider, volume.</li>
+          <li><b>Candidates:</b> rows that pass owner thresholds.</li>
+          <li><b>Stories/public rows:</b> what readers see.</li>
+          <li><b>Trust score:</b> public QA + link/source/story checks.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2><span class="dot rose"></span>Disabled unless owner enables</h2>
+        <ul>
+          <li>Generated images remain off.</li>
+          <li>Social auto-posting remains off.</li>
+          <li>Live X posting requires explicit live flag plus environment gate.</li>
+          <li>LinkedIn is not enabled until token refresh is designed and tested.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2><span class="dot green"></span>Offline files</h2>
+        <ul>
+          <li>HTML: <span class="path">/home/ubuntu/pmn/docs/product_design/PMN_PRODUCT_DESIGN_GRAPH_OFFLINE.html</span></li>
+          <li>SVG: <span class="path">/home/ubuntu/pmn/docs/product_design/PMN_PRODUCT_DESIGN_GRAPH.svg</span></li>
+          <li>Open the HTML in any browser. It does not need internet.</li>
+        </ul>
+      </article>
+    </section>
+    <p class="footer">Generated from PMN owner/core docs, backend/frontend flow docs, and current PMN artifacts. This is a product-design map for decision-making, not a replacement for public QA or frontend-contract verification.</p>
+  </main>
+</body>
+</html>

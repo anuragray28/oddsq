@@ -1,0 +1,16 @@
+[Unit]
+Description=OddsQ Telegram queued-story dispatcher
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/home/ubuntu/pmn
+EnvironmentFile=-/etc/pmn/telegram.env
+Environment=PMN_SOCIAL_REQUIRE_CURRENT_EDITION=1
+Environment=PMN_SOCIAL_CURRENT_EDITION_PATH=/home/ubuntu/pmn/out/current/frontend/v2/home.json
+Environment=PMN_TELEGRAM_MAX_ATTEMPTS=5
+Environment=PMN_TELEGRAM_RETRY_BASE_SECONDS=300
+ExecStart=/usr/bin/python3 -m pmn.social.cli send-due-telegram --db /home/ubuntu/pmn/pmn-live.db --gap 300
+TimeoutStartSec=90

@@ -1,0 +1,6 @@
+/* Keep every move-card headline at one calmer, shared reading size. */
+.market-card .card-title,
+.primary-window-grid .market-card .card-title,
+.window-market-grid .market-card .card-title {
+  font-size: 17px;
+}

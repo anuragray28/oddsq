@@ -1,0 +1,13 @@
+[Unit]
+Description=Schedule OddsQ idle retention
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=2min
+RandomizedDelaySec=15s
+AccuracySec=15s
+Persistent=true
+Unit=pmn-retention.service
+
+[Install]
+WantedBy=timers.target

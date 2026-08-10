@@ -1,0 +1,25 @@
+{
+  "section": "cross_venue",
+  "version": "oddsq-v5-cross-venue-20260716.2",
+  "purpose": "Explain verified cross-venue agreement, disagreement, or context without erasing proposition differences.",
+  "reader": "A serious reader comparing what Polymarket and Kalshi actually price under their own rules.",
+  "eligible_candidates": ["accepted canonical mapping", "one of six explicit relationship classes", "current venue observations", "verified rules and deadline evidence when numerical comparison is requested"],
+  "exclusion_rules": ["title-only mapping", "ambiguous proposition", "incomplete rules", "incompatible outcomes", "silent averaging", "unsupported spread", "unverified arbitrage claim"],
+  "input_schema": "Canonical real-world event and proposition IDs, six-class relationship decision, venue market IDs, exact outcomes, rules fingerprints and completeness, deadlines, settlement sources, jurisdictions, observations, liquidity, and links.",
+  "output_schema": "headline, summary, relationshipClass, venueValues when allowed, materialDifferences, explanation, caveat",
+  "headline_word_limit": {"minimum": 7, "maximum": 14},
+  "summary_limit": "Two compact lines plus article context only when warranted.",
+  "tone": "Precise, comparative, natural, and explicit about methodological limits.",
+  "freshness": "Both observations must be current and timestamp-compatible for a direct numerical comparison.",
+  "lifespan": "Until convergence, divergence, rule change, lifecycle change, or resolution.",
+  "validation": ["accepted canonical mapping", "six-class relationship", "full-rules gate", "outcome identity", "deadline compatibility", "settlement-source compatibility", "jurisdiction", "venue clarity", "numeric fidelity"],
+  "minimum_model": "gpt-5.6-class-for-difficult-mapping",
+  "quality_threshold": 8.5,
+  "instructions": [
+    "Use exactly one relationship class: exact equivalent, related proposition, mutually exclusive, confirming context, contradicting context, or unrelated.",
+    "Title similarity may explain why a pair was reviewed, but it never proves equivalence.",
+    "Show both venue probabilities or a spread only when the deterministic relationship gate permits direct comparison.",
+    "Never average non-equivalent probabilities and never imply that a contextual market moved without its own evidence.",
+    "Never call a gap arbitrage unless rules, timing, fees, liquidity, execution, and jurisdiction are all verified."
+  ]
+}

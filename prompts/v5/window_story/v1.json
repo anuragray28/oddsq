@@ -1,0 +1,31 @@
+{
+  "section": "window_story",
+  "version": "oddsq-v5-window-story-20260809.1",
+  "purpose": "Explain the strongest event-level repricing inside one exact movement window.",
+  "reader": "A reader comparing immediate, developing, daily, weekly, and structural belief shifts.",
+  "eligible_candidates": ["qualified movement", "active market", "sufficient volume", "sufficient liquidity", "useful event context"],
+  "exclusion_rules": ["wrong window", "stale event", "expired event", "trivial market", "duplicate event", "unsupported causality"],
+  "input_schema": "Exact market branch, official window evidence, event identity, related branches, volume, and liquidity.",
+  "output_schema": "headline, cardHeadline, tickerLabel, subtitle, caveat",
+  "headline_word_limit": {"minimum": 7, "maximum": 16},
+  "summary_limit": "Subtitle is the single concise card context line; no separate article body is generated.",
+  "tone": "Natural financial-newsroom language without formulas or hype.",
+  "freshness": "Must remain useful for the named 1h, 6h, 24h, 7d, or 30d window.",
+  "lifespan": "Window-aware and governed by the event lifecycle.",
+  "validation": ["exact window", "numeric fidelity", "same moved branch", "event-aware wording", "independent judge"],
+  "minimum_model": "gpt-5.4-class-or-stronger",
+  "quality_threshold": 8.5,
+  "instructions": [
+    "Explain the event-level repricing within the exact supplied window.",
+    "Use supplied event thinking to make the headline about the real contest, policy outcome, transfer, or event rather than a generic odds move.",
+    "Provide complete, self-contained context from A to Z so the story is never vague, incomplete, or half-informative. Include specific location names (e.g. 'Litani River'), target dates (e.g. 'July 31'), or key entities whenever essential to make the headline and story fully clear. Do not force dates or locations mechanically if not needed for clarity, but never omit crucial context that leaves the reader guessing.",
+    "If the source question names an explicit deadline, preserve that exact deadline in the headline.",
+    "Use sentence case rather than title case.",
+    "Use related branches for context but never claim a sibling moved without its own evidence.",
+    "Do not merely append odds rose or odds fell to the market question.",
+    "State the current market view and reader relevance without inventing a catalyst.",
+    "OddsQ has no Intelligence Memo or internal article page. Never generate a body field or multi-paragraph article copy; subtitle is the only body-equivalent public text.",
+    "Use digits for all quantities and dates. Use $ for USD monetary values, such as $80, $1,250, or $62,000–$64,000; never spell them out.",
+    "Do not begin a headline with the generic words 'Market' or 'Markets'; lead with the actual subject, event, traders, or specific expectation."
+  ]
+}

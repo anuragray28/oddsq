@@ -1,0 +1,6 @@
+# Keep the runtime HTTP stack on the supported requests dependency set.
+# Install this file only during an approved maintenance window; the cycle
+# publisher itself does not mutate the environment.
+requests>=2.32.0,<3
+urllib3>=2.0.0,<3
+charset-normalizer>=3.3.0,<4

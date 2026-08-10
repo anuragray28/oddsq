@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>API - OddsQ</title>
+  <meta name="description" content="OddsQ API plan and current static signal endpoints." />
+  <meta property="og:title" content="OddsQ - Prediction Market Intelligence" />
+  <meta property="og:description" content="Live prediction-market signals filtered into actionable intelligence." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://oddsq.com/assets/logos/oddsq-logo-r14.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OddsQ - Prediction Market Intelligence" />
+  <meta name="twitter:description" content="Live prediction-market signals filtered into actionable intelligence." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/logos/oddsq-logo-r14.png" />
+  <link rel="apple-touch-icon" href="assets/logos/oddsq-logo-r14.png" />
+  <link rel="stylesheet" href="assets/styles.css?v=20260804-tiled-surfaces-r2" />
+  <link rel="stylesheet" href="assets/theme-pass.css?v=20260804-black-canvas-r11" />
+  <link rel="stylesheet" href="assets/palette-depth-r12.css?v=20260804-palette-depth-r12" />
+  <link rel="stylesheet" href="assets/site-brand-r28.css?v=20260804-shared-logo-r28" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="OddsQ home">
+      <img class="brand-logo" src="assets/logos/oddsq-logo-r14.png" alt="" />
+      <span class="brand-word">OddsQ</span>
+      <span class="brand-descriptor">Prediction market <b>intelligence</b></span>
+    </a>
+
+    <div class="search-shell">
+      <span aria-hidden="true">⌕</span>
+      <input type="search" placeholder="Search active markets..." autocomplete="off" aria-label="Search active markets" />
+    </div>
+
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="/">Home</a>
+      <a class="active" href="/api">API</a>
+      <a href="/about">About</a>
+    </nav>
+
+    <div class="socials" aria-label="Social links">
+      <a href="https://x.com/oddsqcom" target="_blank" rel="noopener" title="OddsQ on X" aria-label="X">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.9 3h3.1l-6.8 7.8L21.2 21h-6.1l-4.8-6.2L4.8 21H1.7l7.3-8.3L1.3 3h6.2l4.4 5.7L16.9 3Zm-1.1 16h1.7L6.7 4.9H4.9L15.8 19Z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/company/oddsq/" target="_blank" rel="noopener" title="OddsQ on LinkedIn" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.3 8.8h3.4V20H5.3V8.8Zm1.7-5.4c1.1 0 1.9.8 1.9 1.8S8.1 7 7 7 5.1 6.2 5.1 5.2 5.9 3.4 7 3.4ZM10.9 8.8h3.2v1.5h.1c.5-.9 1.6-1.8 3.2-1.8 3.4 0 4 2.2 4 5.1V20H18v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V20h-3.3V8.8Z"/></svg>
+      </a>
+      <a href="https://t.me/+HotitgVrk0BmMWU1" target="_blank" rel="noopener" title="Join OddsQ on Telegram" aria-label="OddsQ Telegram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.6 18.7 19.7c-.2 1.1-.8 1.4-1.7.9l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.5l-4.7-1.5c-1-.3-1-1 .2-1.5L20.4 3.4c.8-.3 1.6.2 1.5 1.2Z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="content-shell">
+    <a class="back-link" href="/">← back to dashboard</a>
+    <div class="content-grid">
+      <article class="panel content-panel">
+        <div class="panel-title"><span><i>◈</i> OddsQ API</span></div>
+        <h1>API subscriptions for prediction-market intelligence.</h1>
+        <p>OddsQ's API is planned as a paid intelligence feed: recent market moves, source-linked contracts, official time-window evidence, asset odds, and quality-gated market context.</p>
+        <h2>Current alpha endpoints</h2>
+        <p>These public static JSON files mirror the website while the commercial API, authentication, billing, and rate-limit layers are being designed.</p>
+        <div class="endpoint-list">
+          <a href="/out/current/frontend/v2/home.json">/out/current/frontend/v2/home.json - canonical homepage contract</a>
+          <a href="/api/v1/live-moves.json">/api/v1/live-moves.json - official-window live moves</a>
+          <a href="/api/v1/signals.json">/api/v1/signals.json - public signal rows</a>
+          <a href="/api/v1/stories.json">/api/v1/stories.json - story index</a>
+          <a href="/api/v1/health.json">/api/v1/health.json - source and static health</a>
+        </div>
+        <h2>Commercial plan</h2>
+        <ul class="roadmap">
+          <li>Stripe subscription checkout for card payments.</li>
+          <li>Optional crypto-payment workflow after the core subscription flow is stable.</li>
+          <li>API keys, usage tiers, monthly renewal, and cancellation controls.</li>
+          <li>Subscriber docs with example requests, fields, status codes, and rate limits.</li>
+          <li>Pricing will be set after measuring real customer value and data freshness.</li>
+        </ul>
+        <h2>Fields</h2>
+        <p>Signal objects preserve probability, previousProbability, deltaPoints, official window, volume, liquidity, category, headline/question, sourceUrl, and source identifiers when available.</p>
+      </article>
+
+      <aside class="panel content-panel">
+        <div class="panel-title"><span><i>▤</i> Contract Status</span></div>
+        <div class="stat-stack">
+          <div class="stat-line"><span>Current format</span><b>Static JSON</b></div>
+          <div class="stat-line"><span>Future auth</span><b>API keys</b></div>
+          <div class="stat-line"><span>Billing target</span><b>Stripe subscriptions</b></div>
+          <div class="stat-line"><span>Launch posture</span><b>Designing paid access</b></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-core"><a class="footer-brand" href="/"><img src="assets/logos/oddsq-logo-r14.png" alt="" /><b>OddsQ</b><span>Prediction market intelligence</span></a><p>Source-linked odds movement, filtered into useful event context.</p></div>
+    <div class="footer-groups"><div class="footer-group"><b>explore</b><a href="/">dashboard</a><a href="/1h">market moves</a><a href="/about">how OddsQ works</a></div><div class="footer-group"><b>sources</b><a href="https://polymarket.com/" target="_blank" rel="noopener">Polymarket</a><a href="https://kalshi.com/" target="_blank" rel="noopener">Kalshi</a><a href="/api">API</a></div><div class="footer-group"><b>connect</b><a href="https://x.com/oddsqcom" target="_blank" rel="noopener">X</a><a href="https://www.linkedin.com/company/oddsq/" target="_blank" rel="noopener">LinkedIn</a><a href="https://t.me/+HotitgVrk0BmMWU1" target="_blank" rel="noopener">Telegram</a></div></div>
+    <div class="footer-status"><span class="live-dot">●</span> live</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+/* Allow a useful fourth headline line, then place the probability row immediately after it. */
+.market-card .card-title,
+.primary-window-grid .market-card .card-title,
+.window-market-grid .market-card .card-title {
+  min-height: 0;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+
+.market-card .card-metrics {
+  align-items: center;
+  margin-top: 4px;
+}
+
+.market-card .card-metrics .card-source-button {
+  align-self: center;
+}
+
+.market-card .card-timing {
+  display: block;
+  margin-top: 2px;
+}

@@ -1,0 +1,23 @@
+{
+  "section": "live_moves",
+  "version": "oddsq-v5-live-moves-20260716.1",
+  "purpose": "Describe a current meaningful event development in a compact live strip.",
+  "reader": "A reader scanning active prediction-market intelligence in seconds.",
+  "eligible_candidates": ["fresh", "meaningful movement", "active event", "sufficient quality", "remaining useful lifespan"],
+  "exclusion_rules": ["completed sport", "stale quote", "low-volume spike", "duplicate event", "settled outcome"],
+  "input_schema": "Event, exact movement, current probability, expiry, quality, and venue.",
+  "output_schema": "microHeadline",
+  "headline_word_limit": {"minimum": 2, "maximum": 6},
+  "summary_limit": "No summary.",
+  "tone": "Immediate, specific, natural, not breathless.",
+  "freshness": "Useful at render time, not merely most recently updated.",
+  "lifespan": "Very short; remove when stale or resolved.",
+  "validation": ["current lifecycle", "event specificity", "six-word limit", "no generic move template"],
+  "minimum_model": "gpt-5.4-class-or-stronger",
+  "quality_threshold": 8.5,
+  "instructions": [
+    "Write the event-level development, not a generic probability movement.",
+    "Use no unexplained abbreviation and no repeated odds-rise formula.",
+    "Reject an item that may be obsolete when displayed."
+  ]
+}

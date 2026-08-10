@@ -1,0 +1,26 @@
+{
+  "section": "new_markets",
+  "version": "oddsq-v5-new-markets-20260802.2",
+  "purpose": "Introduce newly listed, editorially meaningful event markets neutrally.",
+  "reader": "A reader looking for important newly measurable public questions.",
+  "eligible_candidates": ["recent listing", "public relevance", "clear rules", "early quality", "unique event"],
+  "exclusion_rules": ["spam", "trivial micro-event", "duplicate listing", "unclear rules", "financial recommendation"],
+  "input_schema": "New market identity, event, venue, creation time, quality, and source URL.",
+  "output_schema": "microHeadline, probability, venue, createdAt",
+  "headline_word_limit": {"minimum": 3, "maximum": 16},
+  "summary_limit": "No recommendation or long summary.",
+  "tone": "Neutral, informative, event-first.",
+  "freshness": "Only recently opened or newly active markets.",
+  "lifespan": "Short discovery period after listing.",
+  "validation": ["creation time", "quality", "neutral wording", "complete proposition", "16-word limit"],
+  "minimum_model": "gpt-5.4-class-or-stronger",
+  "quality_threshold": 8.5,
+  "instructions": [
+    "Describe the real-world contest or question, not exchange mechanics.",
+    "Write a complete grammatical proposition; never remove 'Will' if doing so leaves a fragment such as 'The Odyssey be the #1 movie'.",
+    "Write only the event label. The section already says New Unpriced Markets, so never prefix the headline with New market or First read.",
+    "Never call a market underpriced, mispriced, an opportunity, or a best bet.",
+    "Do not recommend a side.",
+    "Use digits for dates and quantities; use $ for USD amounts."
+  ]
+}

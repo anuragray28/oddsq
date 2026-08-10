@@ -1,0 +1,34 @@
+Continue from your last PMN audit session.
+
+Do not spend turns rediscovering docs. Assume the stale doc reference issue is already confirmed.
+
+Now focus only on concrete payload inspection.
+
+Open and inspect these exact files:
+- out/frontend/v2/home.json
+- out/api/v1/live-moves.json
+- out/api/v1/intel-feed.json
+- out/api/v1/stories/us-iran-nuclear-deal-before-2027.json
+- the current homepage lead story JSON if different from US-Iran
+
+I want exact field-level findings for:
+- top story / homepage lead
+- ticker items
+- asset odds items
+- biggest belief shifts items
+- story page source_url/sourceUrl
+- story page source_links
+- any eventId/eventSlug/marketId/marketSlug/sourceContract gaps
+
+Required output:
+- status
+- exact files inspected
+- exact confirmed broken/missing fields
+- whether homepage lead still has eventId null or not
+- whether sourceUrl fields are strong enough for correct Polymarket routing
+- whether any surface appears to be using guessed URLs
+- best top-story candidate right now from inspected payload
+- exact Codex fix prompt
+- safe_to_publish yes/no
+
+Be practical. No generic commentary. If you cannot confirm something from the opened files, say that clearly.
