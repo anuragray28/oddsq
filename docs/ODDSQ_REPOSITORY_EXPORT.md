@@ -1,11 +1,15 @@
 # OddsQ Repository Export
 
-This repository contains the deployable OddsQ application source as exported from
-the production checkout on 2026-08-10. The export includes the Python backend,
+This repository contains the deployable OddsQ application source copied from the
+active production working tree on 2026-08-10. It includes the Python backend,
 frontend source and assets, tests, prompts, documentation, and deployment
-templates.
+templates. The working tree was used deliberately because the live checkout
+contains production patches not represented by its historical Git index. The
+base checkout commit was `4eb3c65f4c210a4649ba7724246e869b735c2ff0`.
 
-Source snapshot: production checkout commit `4eb3c65f4c210a4649ba7724246e869b735c2ff0`.
+The systemd templates under `ops/systemd/` were captured from the active units
+under `/etc/systemd/system`; the application source was captured from
+`/home/ubuntu/pmn`.
 
 ## Deliberately excluded
 
